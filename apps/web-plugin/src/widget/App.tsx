@@ -6,6 +6,7 @@ import {
   GraduationCap,
   IdCard,
   LifeBuoy,
+  LayoutDashboard,
   ListChecks,
   LogOut,
   RefreshCw,
@@ -18,12 +19,14 @@ import { AcademicsTab } from './components/AcademicsTab';
 import { AllValuesTab } from './components/AllValuesTab';
 import { AttendanceMarginTab } from './components/AttendanceMarginTab';
 import { CircularsTab } from './components/CircularsTab';
+import { DashboardTab } from './components/DashboardTab';
 import { HelpDeskTab } from './components/HelpDeskTab';
 import { LeaveOdTab } from './components/LeaveOdTab';
 import { ProfileTab } from './components/ProfileTab';
 import { collectPortalDataFromDom } from './portalCollector';
 
 type TabKey =
+  | 'DASHBOARD'
   | 'PROFILE'
   | 'ALL_VALUES'
   | 'ACADEMICS'
@@ -37,7 +40,7 @@ export const App: React.FC = () => {
   const [open, setOpen] = useState(
     () => window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   );
-  const [activeTab, setActiveTab] = useState<TabKey>('PROFILE');
+  const [activeTab, setActiveTab] = useState<TabKey>('DASHBOARD');
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<StudentProfile | null>(null);
 
@@ -95,7 +98,7 @@ export const App: React.FC = () => {
       api.setToken(auth.token);
       setUser(auth.user);
       setProfile(auth.profile ?? null);
-      setActiveTab('PROFILE');
+      setActiveTab('DASHBOARD');
       setPassword('');
       if (auth.profile) {
         setSyncMessage(
@@ -256,6 +259,14 @@ export const App: React.FC = () => {
                 <nav className="jit-tabs" aria-label="Widget navigation">
                   <button
                     type="button"
+                    className={`jit-tab ${activeTab === 'DASHBOARD' ? 'active' : ''}`}
+                    onClick={() => setActiveTab('DASHBOARD')}
+                  >
+                    <LayoutDashboard size={15} />
+                    <span>Dashboard</span>
+                  </button>
+                  <button
+                    type="button"
                     className={`jit-tab ${activeTab === 'PROFILE' ? 'active' : ''}`}
                     onClick={() => setActiveTab('PROFILE')}
                   >
@@ -313,6 +324,9 @@ export const App: React.FC = () => {
                 </nav>
 
                 <div className="jit-body">
+                  {activeTab === 'DASHBOARD' && (
+                    <DashboardTab api={api} user={user} onNavigate={setActiveTab} />
+                  )}
                   {activeTab === 'PROFILE' && (
                     <ProfileTab
                       key={syncVersion}
