@@ -297,3 +297,53 @@
   border-radius: 8px;
   font-size: 12px;
 }
+
+.jit-dashboard { display: flex; flex-direction: column; gap: 14px; }
+.jit-dashboard-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 15px; padding: 17px; color: #fff; background: radial-gradient(circle at 90% 10%, rgba(45,212,191,.38), transparent 32%), linear-gradient(125deg,#0f172a,#123b66 58%,#0f766e); box-shadow: 0 10px 24px rgba(15,23,42,.16); }
+.jit-dashboard-eyebrow { display: inline-flex; align-items: center; gap: 5px; color: #99f6e4; font-size: 9px; letter-spacing: .1em; font-weight: 800; }
+.jit-dashboard-hero h2 { margin: 8px 0 3px; color: #fff; font-size: 21px; letter-spacing: -.035em; }
+.jit-dashboard-hero p { margin: 0; color: #dbeafe; font-size: 11px; }
+.jit-dashboard-avatar { width: 43px; height: 43px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 14px; color: #ccfbf1; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); font-weight: 800; }
+.jit-dashboard-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.jit-dashboard-stat { min-width: 0; padding: 12px; background: #fff; border: 1px solid #e7edf3; border-radius: 12px; box-shadow: 0 2px 6px rgba(15,23,42,.035); }
+.jit-dashboard-stat-top { display: flex; justify-content: space-between; align-items: center; color: #64748b; font-size: 10px; font-weight: 700; }
+.jit-dashboard-stat-top svg { color: #0f766e; }
+.jit-dashboard-stat > strong { display: block; margin: 7px 0 3px; color: #0f172a; font-size: 23px; letter-spacing: -.04em; }
+.jit-dashboard-stat small { color: #64748b; font-size: 9px; line-height: 1.35; }
+.jit-dashboard-meter,.jit-dashboard-subject-track { height: 5px; overflow: hidden; border-radius: 99px; background: #e2e8f0; }
+.jit-dashboard-meter { margin: 5px 0 6px; }
+.jit-dashboard-meter span,.jit-dashboard-subject-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#14b8a6,#0f766e); transition: width .25s ease; }
+.jit-dashboard-section { padding: 13px; background: #fff; border: 1px solid #e7edf3; border-radius: 13px; box-shadow: 0 2px 6px rgba(15,23,42,.035); }
+.jit-dashboard-section-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.jit-dashboard-section-title h3 { margin: 0; color: #0f172a; font-size: 13px; }
+.jit-dashboard-section-title p { margin: 2px 0 0; color: #64748b; font-size: 10px; }
+.jit-dashboard-link { display: inline-flex; align-items: center; gap: 4px; border: 0; padding: 4px 0 4px 5px; background: transparent; color: #0f766e; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.jit-dashboard-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.jit-dashboard-action { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 9px; text-align: left; border: 1px solid #e8edf2; border-radius: 10px; background: #fbfdff; color: #64748b; cursor: pointer; transition: border-color .15s, transform .15s, background .15s; }
+.jit-dashboard-action:hover { transform: translateY(-1px); border-color: #99f6e4; background: #f0fdfa; }
+.jit-dashboard-action-icon { display: grid; place-items: center; flex: 0 0 auto; width: 31px; height: 31px; border-radius: 9px; color: #0f766e; background: #ccfbf1; }
+.jit-dashboard-action-copy { min-width: 0; flex: 1; }
+.jit-dashboard-action-copy strong,.jit-dashboard-action-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jit-dashboard-action-copy strong { color: #0f172a; font-size: 10px; }
+.jit-dashboard-action-copy small { margin-top: 2px; color: #64748b; font-size: 8px; }
+.jit-dashboard-subjects { display: flex; flex-direction: column; gap: 11px; }
+.jit-dashboard-subject-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; color: #475569; font-size: 9px; }
+.jit-dashboard-subject-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jit-dashboard-subject-label > span strong { color: #0f172a; }
+.jit-dashboard-subject-label > strong { flex: 0 0 auto; color: #0f766e; }
+.jit-dashboard-subject-track span.is-low { background: linear-gradient(90deg,#f59e0b,#dc2626); }
+.jit-dashboard-search { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 9px; color: #94a3b8; background: #fbfdff; }
+.jit-dashboard-search:focus-within { border-color: #5eead4; box-shadow: 0 0 0 2px rgba(20,184,166,.12); }
+.jit-dashboard-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: #0f172a; font: inherit; font-size: 10px; }
+.jit-dashboard-notices { display: flex; flex-direction: column; }
+.jit-dashboard-notice { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 0; border: 0; border-top: 1px solid #f1f5f9; text-align: left; background: transparent; cursor: pointer; }
+.jit-dashboard-notice:hover .jit-dashboard-notice-copy strong { color: #0f766e; }
+.jit-dashboard-notice-mark { display: grid; place-items: center; flex: 0 0 auto; width: 29px; height: 29px; border-radius: 9px; color: #1d4ed8; background: #eff6ff; }
+.jit-dashboard-notice-copy { min-width: 0; flex: 1; }
+.jit-dashboard-notice-copy strong,.jit-dashboard-notice-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jit-dashboard-notice-copy strong { color: #1e293b; font-size: 10px; }
+.jit-dashboard-notice-copy small { margin-top: 3px; color: #64748b; font-size: 9px; }
+.jit-dashboard-notice-date { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; color: #94a3b8; font-size: 8px; }
+.jit-dashboard-empty { padding: 10px 8px; border-radius: 8px; background: #f8fafc; color: #64748b; font-size: 10px; line-height: 1.5; }
+.jit-dashboard-footnote { display: flex; align-items: center; gap: 5px; padding: 0 2px 3px; color: #94a3b8; font-size: 9px; }
+@media (max-width: 360px) { .jit-dashboard-actions { grid-template-columns: 1fr; } .jit-dashboard-hero h2 { font-size: 18px; } }
