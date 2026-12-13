@@ -7,7 +7,9 @@ import {
   IdCard,
   LifeBuoy,
   ListChecks,
+  LayoutDashboard,
   LogOut,
+  Search,
   Settings,
   Sparkles,
   X,
@@ -15,6 +17,7 @@ import {
 import { StudentProfile, User } from '@jit-campus/shared';
 import { WidgetApiClient } from './api';
 import { AllValuesTab } from './components/AllValuesTab';
+import { DashboardTab } from './components/DashboardTab';
 import { AttendanceMarginTab } from './components/AttendanceMarginTab';
 import { CircularsTab } from './components/CircularsTab';
 import { HelpDeskTab } from './components/HelpDeskTab';
@@ -24,6 +27,7 @@ import { ProfileTab } from './components/ProfileTab';
 import { SettingsTab } from './components/SettingsTab';
 
 type TabKey =
+  | 'DASHBOARD'
   | 'PROFILE'
   | 'MARKS'
   | 'MARGIN'
@@ -35,10 +39,12 @@ type TabKey =
 
 export const App: React.FC = () => {
   const api = useMemo(() => new WidgetApiClient(), []);
+  const localHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   const [open, setOpen] = useState(
-    () => window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    () => localHost
   );
-  const [activeTab, setActiveTab] = useState<TabKey>('PROFILE');
+  const [activeTab, setActiveTab] = useState<TabKey>('DASHBOARD');
+  const [searchQuery, setSearchQuery] = useState('');
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<StudentProfile | null>(null);
 
@@ -80,7 +86,7 @@ export const App: React.FC = () => {
       api.setToken(auth.token);
       setUser(auth.user);
       setProfile(auth.profile ?? null);
-      setActiveTab('PROFILE');
+      setActiveTab('DASHBOARD');
       setPassword('');
       if (auth.profile) {
         setSyncMessage(
@@ -129,19 +135,23 @@ export const App: React.FC = () => {
 
       {open && (
         <div
-          className="jit-backdrop"
+          className={`jit-backdrop ${localHost ? 'jit-standalone' : ''}`}
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <aside className="jit-drawer" aria-label="JIT Campus+ Drawer">
-            <header className="jit-header">
-              <div>
-                <h2 className="jit-header-title">JIT Campus+</h2>
-                <p className="jit-header-sub">
-                  Jeppiaar Institute of Technology • Redesigned Student Portal
-                </p>
-              </div>
+          <aside className={`jit-drawer ${localHost ? 'jit-standalone-shell' : ''}`} aria-label="JIT Campus+ Dashboard">
+            <header className={`jit-header ${localHost ? 'jit-standalone-header' : ''}`}>
+              <div className="jit-brand-mark">JIT</div>
+              {localHost && <label className="jit-global-search"><Search size={17} /><input aria-label="Search dashboard" placeholder="Search subjects, notices, activity" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} /></label>}
+              {localHost && <div className="jit-header-tools">
+                <span className="jit-campus-label">Campus dashboard</span>
+                {user && <span className="jit-header-user-label">{user.name || user.rollNumber}<small>{user.role}</small></span>}
+                {user && <button type="button" className="jit-header-action" onClick={() => setActiveTab('CIRCULARS')} title="Announcements" aria-label="Announcements"><Bell size={17} /></button>}
+                {user && <button type="button" className="jit-header-action" onClick={() => setActiveTab('SETTINGS')} title="Settings" aria-label="Settings"><Settings size={16} /></button>}
+                {user && <button type="button" className="jit-header-action" onClick={handleLogout} title="Sign out" aria-label="Sign out"><LogOut size={16} /></button>}
+                <span className="jit-header-avatar">{user ? user.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase() : 'J'}</span>
+              </div>}
               <button
                 type="button"
                 className="jit-icon-btn"
@@ -153,7 +163,7 @@ export const App: React.FC = () => {
             </header>
 
             {!user ? (
-              <div className="jit-body">
+              <div className={`jit-body ${localHost ? 'jit-login-body' : ''}`}>
                 {authError && <div className="jit-error">{authError}</div>}
 
                 <form className="jit-card jit-form" onSubmit={handleLogin}>
@@ -192,9 +202,9 @@ export const App: React.FC = () => {
               <>
                 <div className="jit-user-strip">
                   <div>
-                    <div style={{ fontWeight: 700 }}>{user.name ?? 'null'}</div>
+                    <div style={{ fontWeight: 700 }}>{user.name || user.rollNumber}</div>
                     <div className="jit-muted">
-                      {user.department ?? 'null'} • {user.rollNumber}
+                      {[user.department, user.rollNumber].filter(Boolean).join(' • ')}
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -218,6 +228,7 @@ export const App: React.FC = () => {
                 )}
 
                 <nav className="jit-tabs" aria-label="Widget navigation">
+                  <button type="button" className={`jit-tab ${activeTab === 'DASHBOARD' ? 'active' : ''}`} title="Dashboard" aria-label="Dashboard" onClick={() => setActiveTab('DASHBOARD')}><LayoutDashboard size={15} /><span>Dashboard</span></button>
                   <button
                     type="button"
                     className={`jit-tab ${activeTab === 'PROFILE' ? 'active' : ''}`}
@@ -285,6 +296,7 @@ export const App: React.FC = () => {
                 </nav>
 
                 <div className="jit-body">
+                  {activeTab === 'DASHBOARD' && <DashboardTab key={syncVersion} api={api} user={user} onNavigate={setActiveTab} searchQuery={searchQuery} />}
                   {activeTab === 'PROFILE' && (
                     <ProfileTab
                       key={syncVersion}

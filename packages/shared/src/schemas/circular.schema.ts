@@ -6,14 +6,14 @@ export type CircularAudience = z.infer<typeof CircularAudienceSchema>;
 
 export const CircularSchema = z.object({
   id: z.string(),
-  referenceCode: z.string(),
+  referenceCode: z.string().nullable(),
   title: z.string().min(4),
   content: z.string().min(10),
-  department: CircularAudienceSchema,
-  issuedBy: z.string(),
-  authorRole: z.string(),
-  isPinned: z.boolean(),
-  publishedAt: z.string(),
+  department: CircularAudienceSchema.nullable(),
+  issuedBy: z.string().nullable(),
+  authorRole: z.string().nullable(),
+  isPinned: z.boolean().nullable(),
+  publishedAt: z.string().nullable(),
 });
 
 export type Circular = z.infer<typeof CircularSchema>;

@@ -26,23 +26,23 @@ export default function ProfileScreen() {
 
         <View style={styles.divider} />
 
-        <Text style={styles.holderName}>{profile?.fullName ?? user?.name ?? 'null'}</Text>
+        <Text style={styles.holderName}>{profile?.fullName ?? user?.name ?? 'Name not available'}</Text>
         <Text style={styles.holderMeta}>
-          {user?.role} • Department: {profile?.department ?? user?.department ?? 'null'}
+          {user?.role} • Department: {profile?.department ?? user?.department ?? 'Data not available'}
         </Text>
 
         {profile && (
           <View style={styles.detailsGrid}>
-            <Text style={styles.detailLine}>Register No: {profile.registerNumber ?? 'null'}</Text>
+            <Text style={styles.detailLine}>Register No: {profile.registerNumber ?? 'Data not available'}</Text>
             <Text style={styles.detailLine}>Roll No: {profile.rollNumber}</Text>
             <Text style={styles.detailLine}>
-              Batch: {profile.batch ?? 'null'} • Sem {profile.semester ?? 'null'} (Sec{' '}
-              {profile.section ?? 'null'})
+              Batch: {profile.batch ?? 'Data not available'} • Sem {profile.semester ?? 'Data not available'} (Sec{' '}
+              {profile.section ?? 'Data not available'})
             </Text>
-            <Text style={styles.detailLine}>Regulation: {profile.regulation ?? 'null'}</Text>
-            <Text style={styles.detailLine}>Mentor: {profile.mentorName ?? 'null'}</Text>
+            <Text style={styles.detailLine}>Regulation: {profile.regulation ?? 'Data not available'}</Text>
+            <Text style={styles.detailLine}>Mentor: {profile.mentorName ?? 'Data not available'}</Text>
             <Text style={styles.detailLine}>
-              Mode: {profile.hostelOrDayScholar ?? 'null'}
+              Mode: {profile.hostelOrDayScholar ?? 'Data not available'}
               {profile.busRoute ? ` (${profile.busRoute})` : ''}
             </Text>
           </View>

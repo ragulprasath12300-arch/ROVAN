@@ -28,11 +28,13 @@ export default function HomeScreen() {
   const [leaves, setLeaves] = useState<LeaveRequest[]>([]);
   const [tickets, setTickets] = useState<HelpDeskTicket[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const loadDashboard = useCallback(async () => {
     setRefreshing(true);
     setError(null);
+    setLoaded(false);
     try {
       const prof = await mobileApi.getStudentProfile();
       setProfile(prof);
@@ -46,6 +48,7 @@ export default function HomeScreen() {
       setAttendance(att);
       setLeaves(lv);
       setTickets(tkt);
+      setLoaded(true);
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -65,16 +68,16 @@ export default function HomeScreen() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={loadDashboard} />}
     >
       <View style={styles.banner}>
-        <Text style={styles.greeting}>{profile?.fullName ?? user?.name ?? 'null'}</Text>
+        <Text style={styles.greeting}>{profile?.fullName ?? user?.name ?? 'Name not available'}</Text>
         <Text style={styles.subGreeting}>
           Roll No: {profile?.rollNumber ?? user?.rollNumber} •{' '}
-          {profile?.department ?? user?.department ?? 'null'} • {user?.role}
+          {profile?.department ?? user?.department ?? 'Department not available'} • {user?.role}
         </Text>
         {profile && (
           <Text style={styles.subGreeting}>
-            Sem {profile.semester ?? 'null'}
+            Sem {profile.semester ?? 'Data not available'}
             {profile.section ? ` (${profile.section})` : ''} • Reg:{' '}
-            {profile.registerNumber ?? 'null'}
+            {profile.registerNumber ?? 'Data not available'}
           </Text>
         )}
       </View>
@@ -83,18 +86,18 @@ export default function HomeScreen() {
 
       <View style={styles.metricsRow}>
         <View style={styles.metricCard}>
-          <Text style={styles.metricValue}>{attendance?.overallPercentage ?? '--'}%</Text>
+          <Text style={styles.metricValue}>{attendance?.lastSyncedAt ? `${attendance.overallPercentage}%` : '—'}</Text>
           <Text style={styles.metricLabel}>Attendance</Text>
         </View>
         <View style={styles.metricCard}>
           <Text style={styles.metricValue}>
-            {leaves.filter((l) => l.status === 'PENDING_HOD' || l.status === 'PENDING_ADMIN').length}
+            {loaded ? leaves.filter((l) => l.status === 'PENDING_HOD' || l.status === 'PENDING_ADMIN').length : '—'}
           </Text>
-          <Text style={styles.metricLabel}>Pending OD</Text>
+          <Text style={styles.metricLabel}>Pending requests</Text>
         </View>
         <View style={styles.metricCard}>
           <Text style={styles.metricValue}>
-            {tickets.filter((t) => t.status !== 'RESOLVED').length}
+            {loaded ? tickets.filter((t) => t.status !== 'RESOLVED').length : '—'}
           </Text>
           <Text style={styles.metricLabel}>Open Cases</Text>
         </View>
@@ -118,16 +121,17 @@ export default function HomeScreen() {
       {circulars.map((item) => (
         <View key={item.id} style={styles.card}>
           <View style={styles.cardRow}>
-            <Text style={styles.deptBadge}>{item.department}</Text>
-            {item.isPinned && <Text style={styles.pinBadge}>PINNED</Text>}
+            <Text style={styles.deptBadge}>{item.department ?? 'Department not available'}</Text>
+            {item.isPinned === true && <Text style={styles.pinBadge}>PINNED</Text>}
           </View>
           <Text style={styles.cardTitle}>{item.title}</Text>
           <Text style={styles.cardBody}>{item.content}</Text>
           <Text style={styles.meta}>
-            {item.referenceCode} • {item.issuedBy}
+            {item.referenceCode ?? 'Reference not available'} • {item.issuedBy ?? 'Issuer not available'} • {item.publishedAt ?? 'Date not available'}
           </Text>
         </View>
       ))}
+      {loaded && circulars.length === 0 && <Text style={styles.meta}>No records found.</Text>}
     </ScrollView>
   );
 }

@@ -378,3 +378,82 @@
   border-radius: 9999px;
   transition: width 0.2s ease;
 }
+
+/* Local dashboard layout and JIT institutional palette. */
+.jit-backdrop.jit-standalone { background: #f7f8fa; backdrop-filter: none; justify-content: stretch; }
+.jit-standalone-shell { width: 100vw; height: 100dvh; display: grid; grid-template-columns: 68px minmax(0,1fr); grid-template-rows: 62px minmax(0,1fr); overflow: hidden; background: #f7f8fa; box-shadow: none; font: 14px/1.45 "Segoe UI",Arial,sans-serif; color: #192f59; }
+.jit-standalone-shell > .jit-header { grid-column: 1/-1; grid-row: 1; display: flex; padding: 0 18px; gap: 18px; color: #192f59; background: #fff; border-bottom: 1px solid #e2e6ec; }
+.jit-standalone-shell .jit-brand-mark { display: grid; place-items: center; flex: 0 0 170px; height: 38px; border-radius: 2px; color: #fff; background: #192f59; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+.jit-standalone-shell .jit-global-search { display: flex; align-items: center; gap: 9px; width: min(440px,42vw); padding: 8px 10px; color: #64748b; background: #fafbfc; border: 1px solid #e2e6ec; border-radius: 3px; }
+.jit-standalone-shell .jit-global-search input { width: 100%; border: 0; outline: 0; background: transparent; color: #192f59; font: inherit; }
+.jit-standalone-shell .jit-header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex: 1; }
+.jit-standalone-shell .jit-campus-label { color: #204692; font-weight: 600; white-space: nowrap; }
+.jit-standalone-shell .jit-header-user-label { display: flex; flex-direction: column; font-size: 12px; line-height: 1.25; }
+.jit-standalone-shell .jit-header-user-label small { color: #64748b; font-size: 10px; }
+.jit-standalone-shell .jit-header-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: white; background: #204692; font-weight: 700; }
+.jit-standalone-shell .jit-header-action { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid #e2e6ec; border-radius: 3px; color: #52647c; background: #fff; cursor: pointer; }
+.jit-standalone-shell .jit-header-action:hover { color: #204692; border-color: #169fcc; }
+.jit-standalone-shell > .jit-header > .jit-icon-btn,.jit-standalone-shell > .jit-user-strip { display: none; }
+.jit-standalone-shell > .jit-tabs { grid-column: 1; grid-row: 2; min-height: 0; flex-direction: column; overflow-y: auto; padding: 8px 0; background: #192f59; border: 0; }
+.jit-standalone-shell .jit-tab { position: relative; flex: 0 0 auto; justify-content: center; width: 100%; min-height: 52px; padding: 12px 4px; color: #d5dceb; border: 0; border-left: 3px solid transparent; font-size: 0; }
+.jit-standalone-shell .jit-tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.jit-standalone-shell .jit-tab svg { width: 20px; height: 20px; }
+.jit-standalone-shell .jit-tab:hover { color: #fff; background: #204692; }
+.jit-standalone-shell .jit-tab.active { color: #fff; background: #204692; border-left-color: #169fcc; }
+.jit-standalone-shell > .jit-body { grid-column: 2; grid-row: 2; min-height: 0; overflow: auto; padding: 22px; background: #f7f8fa; }
+.jit-standalone-shell > .jit-login-body { grid-column: 1/-1; grid-row: 2; display: grid; place-items: start center; padding: 44px 16px; }
+.jit-standalone-shell .jit-dashboard { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: 14px; width: min(1280px,100%); margin: 0 auto; }
+.jit-standalone-shell .jit-dashboard-hero,.jit-standalone-shell .jit-dashboard-stats,.jit-standalone-shell .jit-dashboard-actions-section { grid-column: 1/-1; }
+.jit-standalone-shell .jit-dashboard-hero { min-height: 0; align-items: center; padding: 16px 18px; color: #192f59; background: #fff; border: 1px solid #e1e6ed; border-left: 4px solid #169fcc; border-radius: 3px; box-shadow: none; }
+.jit-standalone-shell .jit-dashboard-eyebrow { color: #204692; font-size: 10px; letter-spacing: .04em; }
+.jit-standalone-shell .jit-dashboard-eyebrow svg { display: none; }
+.jit-standalone-shell .jit-dashboard-hero h2 { margin: 5px 0; color: #192f59; font-size: 23px; font-weight: 600; letter-spacing: 0; }
+.jit-standalone-shell .jit-dashboard-hero p { color: #586579; font-size: 12px; }
+.jit-standalone-shell .jit-dashboard-avatar { width: 42px; height: 42px; border: 0; border-radius: 3px; color: #fff; background: #204692; }
+.jit-standalone-shell .jit-dashboard-stats { grid-template-columns: repeat(auto-fit,minmax(165px,1fr)); gap: 10px; }
+.jit-standalone-shell .jit-dashboard-stat,.jit-standalone-shell .jit-dashboard-section { border: 1px solid #e1e6ed; border-radius: 3px; box-shadow: none; }
+.jit-standalone-shell .jit-dashboard-stat { padding: 13px 14px; }
+.jit-standalone-shell .jit-dashboard-stat:hover,.jit-standalone-shell .jit-dashboard-action:hover { transform: none; box-shadow: none; }
+.jit-standalone-shell .jit-dashboard-stat-top { color: #59677a; font-size: 12px; }
+.jit-standalone-shell .jit-dashboard-stat-top svg { color: #204692; background: transparent; }
+.jit-standalone-shell .jit-dashboard-stat > strong { color: #192f59; font-size: 24px; font-weight: 600; letter-spacing: 0; }
+.jit-standalone-shell .jit-dashboard-stat small { color: #657184; font-size: 10px; }
+.jit-standalone-shell .jit-dashboard-meter span,.jit-standalone-shell .jit-dashboard-subject-track span,.jit-standalone-shell .jit-dashboard-performance-track span { background: #204692; }
+.jit-standalone-shell .jit-dashboard-section { padding: 14px 16px; }
+.jit-standalone-shell .jit-dashboard-section-title h3 { color: #192f59; font-size: 15px; font-weight: 600; }
+.jit-standalone-shell .jit-dashboard-section-title p { color: #697587; font-size: 11px; }
+.jit-standalone-shell .jit-dashboard-link { color: #204692; }
+.jit-standalone-shell .jit-dashboard-action { border-color: #e2e7ed; border-radius: 3px; background: #fff; }
+.jit-standalone-shell .jit-dashboard-action:hover { border-color: #169fcc; background: #fff; }
+.jit-standalone-shell .jit-dashboard-action-icon,.jit-standalone-shell .jit-dashboard-notice-mark,.jit-standalone-shell .jit-dashboard-activity-icon { border-radius: 3px; color: #204692; background: #eef5f9; }
+.jit-standalone-shell .jit-dashboard-action-copy strong { color: #192f59; font-size: 11px; }
+.jit-standalone-shell .jit-dashboard-action-copy small { color: #687587; font-size: 9px; }
+.jit-standalone-shell .jit-dashboard-performance-legend i { background: #204692; }
+.jit-standalone-shell .jit-dashboard-performance-legend i.is-sea,.jit-standalone-shell .jit-dashboard-performance-track span.is-sea { background: #169fcc; }
+.jit-standalone-shell .jit-dashboard-notice-copy strong,.jit-standalone-shell .jit-dashboard-activity-copy strong { color: #26364d; font-size: 11px; font-weight: 500; }
+.jit-standalone-shell .jit-dashboard-notice-copy small,.jit-standalone-shell .jit-dashboard-activity-copy small { color: #697587; font-size: 9px; }
+.jit-standalone-shell .jit-dashboard-notice-date,.jit-standalone-shell .jit-dashboard-activity-item time { color: #6d7888; font-size: 9px; }
+.jit-standalone-shell .jit-dashboard-academics,.jit-standalone-shell .jit-dashboard-notices-section { grid-column: 1; }
+.jit-standalone-shell .jit-dashboard-attendance,.jit-standalone-shell .jit-dashboard-activity-section { grid-column: 2; }
+.jit-standalone-shell .jit-profile-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.jit-standalone-shell .jit-profile-heading h3 { margin: 0; color: #192f59; }
+.jit-standalone-shell .jit-profile-heading p { margin: 3px 0 0; color: #64748b; font-size: 12px; }
+.jit-standalone-shell .jit-profile-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; margin: 14px 0; }
+.jit-standalone-shell .jit-profile-field { display: grid; grid-template-columns: minmax(120px,.8fr) minmax(0,1.2fr); align-items: center; gap: 12px; min-height: 42px; border-bottom: 1px solid #edf0f3; }
+.jit-standalone-shell .jit-profile-field strong { font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.jit-standalone-shell .jit-form { width: min(740px,100%); }
+.jit-standalone-shell .jit-login-body .jit-form { width: min(440px,100%); padding: 24px; }
+@media (max-width: 820px) {
+  .jit-standalone-shell { grid-template-columns: 56px minmax(0,1fr); }
+  .jit-standalone-shell .jit-brand-mark { flex-basis: 46px; }
+  .jit-standalone-shell .jit-dashboard { grid-template-columns: 1fr; gap: 11px; }
+  .jit-standalone-shell .jit-dashboard-hero,.jit-standalone-shell .jit-dashboard-stats,.jit-standalone-shell .jit-dashboard-actions-section,.jit-standalone-shell .jit-dashboard-academics,.jit-standalone-shell .jit-dashboard-attendance,.jit-standalone-shell .jit-dashboard-notices-section,.jit-standalone-shell .jit-dashboard-activity-section { grid-column: 1; }
+  .jit-standalone-shell .jit-campus-label { display: none; }
+}
+@media (max-width: 560px) {
+  .jit-standalone-shell > .jit-header { gap: 9px; padding: 0 9px; }
+  .jit-standalone-shell .jit-global-search { width: auto; flex: 1; }
+  .jit-standalone-shell .jit-header-user-label { display: none; }
+  .jit-standalone-shell > .jit-body { padding: 12px; }
+  .jit-standalone-shell .jit-profile-fields { grid-template-columns: 1fr; }
+}

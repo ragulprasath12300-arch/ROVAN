@@ -20,7 +20,7 @@ export const AttendanceRecordSchema = z.object({
   overallAttended: z.number().int().nonnegative(),
   overallTotal: z.number().int().nonnegative(),
   overallPercentage: z.number().min(0).max(100),
-  odHoursCredited: z.number().int().nonnegative(),
+  odHoursCredited: z.number().int().nonnegative().nullable(),
   lastSyncedAt: z.string().nullable(),
   subjects: z.array(SubjectAttendanceSchema),
 });

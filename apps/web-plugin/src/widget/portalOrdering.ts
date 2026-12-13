@@ -78,19 +78,19 @@ export function sortAttendanceSubjects(subjects: SubjectAttendance[]): SubjectAt
 export function sortCircularsNewestFirst(circulars: Circular[]): Circular[] {
   return [...circulars].sort((a, b) => {
     if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
-    const aTime = Date.parse(a.publishedAt);
-    const bTime = Date.parse(b.publishedAt);
+    const aTime = Date.parse(a.publishedAt ?? '');
+    const bTime = Date.parse(b.publishedAt ?? '');
     if (Number.isFinite(aTime) && Number.isFinite(bTime) && bTime !== aTime) {
       return bTime - aTime;
     }
-    return b.publishedAt.localeCompare(a.publishedAt);
+    return (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '');
   });
 }
 
 export interface MarksOverviewStats {
   totalScored: number;
-  totalMax: number;
-  percentage: number;
+  totalMax: number | null;
+  percentage: number | null;
   passedCount: number;
   reappearCount: number;
   pendingCount: number;
@@ -100,19 +100,22 @@ export function computeMarksOverview(perf: ExamPerformance | null): MarksOvervie
   if (!perf || perf.subjects.length === 0) {
     return {
       totalScored: 0,
-      totalMax: 0,
-      percentage: 0,
+      totalMax: null,
+      percentage: null,
       passedCount: 0,
       reappearCount: 0,
       pendingCount: 0,
     };
   }
   const totalScored = perf.subjects.reduce((sum, s) => sum + s.totalScored, 0);
-  const totalMax = perf.subjects.reduce((sum, s) => sum + s.totalMax, 0);
-  const percentage = totalMax > 0 ? Math.round((totalScored / totalMax) * 10000) / 100 : 0;
+  const hasAllMaxValues = perf.subjects.every((subject) => subject.totalMax !== null);
+  const totalMax = hasAllMaxValues
+    ? perf.subjects.reduce((sum, subject) => sum + (subject.totalMax ?? 0), 0)
+    : null;
+  const percentage = totalMax !== null && totalMax > 0 ? Math.round((totalScored / totalMax) * 10000) / 100 : null;
   return {
     totalScored: Math.round(totalScored * 100) / 100,
-    totalMax: Math.round(totalMax * 100) / 100,
+    totalMax: totalMax === null ? null : Math.round(totalMax * 100) / 100,
     percentage,
     passedCount: perf.subjects.filter((s) => s.gradeStatus === 'PASS').length,
     reappearCount: perf.subjects.filter((s) => s.gradeStatus === 'REAPPEAR').length,

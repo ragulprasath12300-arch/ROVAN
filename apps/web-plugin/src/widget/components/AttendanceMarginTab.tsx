@@ -113,8 +113,8 @@ export const AttendanceMarginTab: React.FC<AttendanceMarginTabProps> = ({ api })
         <div className="jit-card">
           <h3>Subject Breakdown (Sem {record.semester ?? 'null'})</h3>
           <div className="jit-muted" style={{ marginBottom: 8 }}>
-            Roll / Reg No: {record.registerNumber ?? 'null'} • Synced:{' '}
-            {record.lastSyncedAt ? new Date(record.lastSyncedAt).toLocaleString() : 'null'}
+            Roll / Reg No: {record.registerNumber ?? 'Data not available'} • Synced:{' '}
+            {record.lastSyncedAt ? new Date(record.lastSyncedAt).toLocaleString() : 'Data not available'}
           </div>
           <div className="jit-form">
             {sortAttendanceSubjects(record.subjects).map((sub) => {

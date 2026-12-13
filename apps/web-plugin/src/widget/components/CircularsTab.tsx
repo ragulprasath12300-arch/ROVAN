@@ -7,6 +7,12 @@ interface CircularsTabProps {
   defaultDepartment: CircularAudience;
 }
 
+function formatPublicationDate(value: string | null): string {
+  if (!value) return 'Date not available';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString('en-IN');
+}
+
 export const CircularsTab: React.FC<CircularsTabProps> = ({ api, defaultDepartment }) => {
   const [selectedDept, setSelectedDept] = useState<CircularAudience>(defaultDepartment);
   const [circulars, setCirculars] = useState<Circular[]>([]);
@@ -62,13 +68,13 @@ export const CircularsTab: React.FC<CircularsTabProps> = ({ api, defaultDepartme
       {circulars.map((item) => (
         <div key={item.id} className="jit-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <span className="jit-badge jit-badge-blue">{item.department}</span>
-            {item.isPinned && <span className="jit-badge jit-badge-amber">PINNED</span>}
+            <span className="jit-badge jit-badge-blue">{item.department ?? 'Department not available'}</span>
+            {item.isPinned === true && <span className="jit-badge jit-badge-amber">PINNED</span>}
           </div>
           <h4>{item.title}</h4>
           <p style={{ margin: '4px 0 8px', color: '#334155' }}>{item.content}</p>
           <div className="jit-muted">
-            {item.referenceCode} • {item.issuedBy}
+            {item.referenceCode ?? 'Reference not available'} • {item.issuedBy ?? 'Issuer not available'} • {formatPublicationDate(item.publishedAt)}
           </div>
         </div>
       ))}

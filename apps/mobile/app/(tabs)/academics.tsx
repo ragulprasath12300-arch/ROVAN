@@ -36,8 +36,10 @@ function sortAssessments(
   });
 }
 
-function subjectPct(sub: SubjectAssessment): number {
-  return sub.totalMax > 0 ? Math.round((sub.totalScored / sub.totalMax) * 1000) / 10 : 0;
+function subjectPct(sub: SubjectAssessment): number | null {
+  return sub.totalMax !== null && sub.totalMax > 0
+    ? Math.round((sub.totalScored / sub.totalMax) * 1000) / 10
+    : null;
 }
 
 export default function AcademicsScreen() {
@@ -66,11 +68,14 @@ export default function AcademicsScreen() {
 
   const overview = useMemo(() => {
     if (!activePerformance || activePerformance.subjects.length === 0) {
-      return { totalScored: 0, totalMax: 0, percentage: 0, passedCount: 0 };
+      return { totalScored: 0, totalMax: null, percentage: null, passedCount: 0 };
     }
     const totalScored = activePerformance.subjects.reduce((s, x) => s + x.totalScored, 0);
-    const totalMax = activePerformance.subjects.reduce((s, x) => s + x.totalMax, 0);
-    const percentage = totalMax > 0 ? Math.round((totalScored / totalMax) * 10000) / 100 : 0;
+    const allMaxKnown = activePerformance.subjects.every((subject) => subject.totalMax !== null);
+    const totalMax = allMaxKnown
+      ? activePerformance.subjects.reduce((sum, subject) => sum + (subject.totalMax ?? 0), 0)
+      : null;
+    const percentage = totalMax !== null && totalMax > 0 ? Math.round((totalScored / totalMax) * 10000) / 100 : null;
     const passedCount = activePerformance.subjects.filter((s) => s.gradeStatus === 'PASS').length;
     return { totalScored, totalMax, percentage, passedCount };
   }, [activePerformance]);
@@ -79,10 +84,10 @@ export default function AcademicsScreen() {
     if (!activePerformance) return [];
     const list = [...activePerformance.subjects];
     if (sortMode === 'HIGHEST') {
-      return list.sort((a, b) => subjectPct(b) - subjectPct(a));
+      return list.sort((a, b) => (subjectPct(b) ?? -1) - (subjectPct(a) ?? -1));
     }
     if (sortMode === 'LOWEST') {
-      return list.sort((a, b) => subjectPct(a) - subjectPct(b));
+      return list.sort((a, b) => (subjectPct(a) ?? -1) - (subjectPct(b) ?? -1));
     }
     return list.sort((a, b) =>
       a.subjectCode.localeCompare(b.subjectCode, undefined, { numeric: true, sensitivity: 'base' })
@@ -123,12 +128,11 @@ export default function AcademicsScreen() {
         <>
           <View style={styles.card}>
             <Text style={styles.title}>
-              {activePerformance.assessmentType} Marks • Sem {activePerformance.semester ?? 'null'}
+              {activePerformance.assessmentType} Marks{activePerformance.semester ? ` · Semester ${activePerformance.semester}` : ''}
             </Text>
             <Text style={styles.muted}>
-              Total: {overview.totalScored} / {overview.totalMax} ({overview.percentage}%) •
-              Passed: {overview.passedCount}/{activePerformance.subjects.length} • CGPA:{' '}
-              {activePerformance.cgpa ?? 'null'}
+              Total: {overview.totalScored}{overview.totalMax !== null ? ` / ${overview.totalMax}${overview.percentage !== null ? ` (${overview.percentage}%)` : ''}` : ''} •
+              Passed: {overview.passedCount}/{activePerformance.subjects.length}{activePerformance.cgpa !== null ? ` • CGPA: ${activePerformance.cgpa}` : ''}
             </Text>
             <View style={[styles.segmentRow, { marginTop: 6 }]}>
               {(
@@ -165,14 +169,14 @@ export default function AcademicsScreen() {
                 <View key={a.label} style={styles.row}>
                   <Text style={styles.muted}>{a.label}</Text>
                   <Text style={styles.score}>
-                    {a.scoredMarks} / {a.maxMarks}
+                    {a.maxMarks === null ? a.scoredMarks : `${a.scoredMarks} / ${a.maxMarks}`}
                   </Text>
                 </View>
               ))}
               <View style={[styles.row, styles.totalRow]}>
-                <Text style={styles.title}>Total ({subjectPct(sub)}%)</Text>
+                <Text style={styles.title}>Total{subjectPct(sub) !== null ? ` (${subjectPct(sub)}%)` : ''}</Text>
                 <Text style={styles.title}>
-                  {sub.totalScored} / {sub.totalMax}
+                  {sub.totalMax === null ? sub.totalScored : `${sub.totalScored} / ${sub.totalMax}`}
                 </Text>
               </View>
             </View>

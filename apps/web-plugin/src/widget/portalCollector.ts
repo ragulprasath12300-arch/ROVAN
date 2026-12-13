@@ -187,7 +187,7 @@ function collectAttendanceFromDocs(docs: Document[], user: User): AttendanceReco
           overallAttended,
           overallTotal,
           overallPercentage,
-          odHoursCredited: 0,
+          odHoursCredited: null,
           lastSyncedAt: new Date().toISOString(),
           subjects,
         };

@@ -6,6 +6,7 @@ import {
   ExamApplication,
   ExamPerformance,
   PortalSyncPayload,
+  PortalDataModule,
   StudentProfile,
   User,
 } from '@jit-campus/shared';
@@ -20,6 +21,7 @@ export interface ICollegeDataAdapter {
   getSEAPerformance(userId: string): Promise<ExamPerformance>;
   getExamApplications(userId: string): Promise<ExamApplication[]>;
   getStudentProfile(userId: string): Promise<StudentProfile>;
+  getSyncedModules?(userId: string): Promise<PortalDataModule[]>;
   getPortalCirculars?(userId: string): Promise<Circular[]>;
   syncFromPortal?(
     user: User,
@@ -165,7 +167,7 @@ export class LivePortalBridgeAdapter implements ICollegeDataAdapter {
       overallAttended: 0,
       overallTotal: 0,
       overallPercentage: 0,
-      odHoursCredited: 0,
+      odHoursCredited: null,
       lastSyncedAt: null,
       subjects: [],
     };
@@ -211,6 +213,12 @@ export class LivePortalBridgeAdapter implements ICollegeDataAdapter {
 
   async getPortalCirculars(userId: string): Promise<Circular[]> {
     return this.store.get(userId)?.circulars ?? [];
+  }
+
+  async getSyncedModules(userId: string): Promise<PortalDataModule[]> {
+    const synced = this.store.get(userId);
+    const modules: PortalDataModule[] = ['profile', 'attendance', 'cia', 'sea', 'examApplications', 'circulars'];
+    return modules.filter((module) => synced?.[module] !== undefined);
   }
 
   async getStudentProfile(userId: string): Promise<StudentProfile> {

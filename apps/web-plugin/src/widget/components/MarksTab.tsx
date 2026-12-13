@@ -15,8 +15,8 @@ interface MarksTabProps {
 type Segment = 'CIA' | 'SEA' | 'EXAMS';
 type SortMode = 'CODE' | 'HIGHEST' | 'LOWEST';
 
-function subjectPercentage(sub: SubjectAssessment): number {
-  if (sub.totalMax <= 0) return 0;
+function subjectPercentage(sub: SubjectAssessment): number | null {
+  if (sub.totalMax === null || sub.totalMax <= 0) return null;
   return Math.round((sub.totalScored / sub.totalMax) * 1000) / 10;
 }
 
@@ -70,10 +70,10 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
         s.subjectName.toLowerCase().includes(q)
     );
     if (sortMode === 'HIGHEST') {
-      return [...filtered].sort((a, b) => subjectPercentage(b) - subjectPercentage(a));
+      return [...filtered].sort((a, b) => (subjectPercentage(b) ?? -1) - (subjectPercentage(a) ?? -1));
     }
     if (sortMode === 'LOWEST') {
-      return [...filtered].sort((a, b) => subjectPercentage(a) - subjectPercentage(b));
+      return [...filtered].sort((a, b) => (subjectPercentage(a) ?? -1) - (subjectPercentage(b) ?? -1));
     }
     return sortSubjectsByCode(filtered);
   }, [activePerf, search, sortMode]);
@@ -175,14 +175,14 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
             <div className="jit-kpi-grid">
               <div className="jit-kpi-card">
                 <div className="jit-kpi-value">
-                  {overview.totalScored}/{overview.totalMax}
+                  {overview.totalMax === null ? overview.totalScored : `${overview.totalScored}/${overview.totalMax}`}
                 </div>
                 <div className="jit-kpi-label">{segment} Aggregate</div>
               </div>
-              <div className="jit-kpi-card">
+              {overview.percentage !== null && <div className="jit-kpi-card">
                 <div className="jit-kpi-value">{overview.percentage}%</div>
                 <div className="jit-kpi-label">Score Percentage</div>
-              </div>
+              </div>}
               <div className="jit-kpi-card">
                 <div className="jit-kpi-value">
                   {overview.passedCount}/{activePerf.subjects.length}
@@ -193,7 +193,7 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
                 <div className="jit-kpi-value">
                   {activePerf.cgpa !== null && activePerf.cgpa !== undefined
                     ? activePerf.cgpa
-                    : 'null'}
+                  : ''}
                 </div>
                 <div className="jit-kpi-label">CGPA</div>
               </div>
@@ -255,9 +255,9 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
                             </td>
                             <td>{sub.subjectName}</td>
                             <td style={{ textAlign: 'right', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                              {sub.totalScored}/{sub.totalMax}
+                              {sub.totalMax === null ? sub.totalScored : `${sub.totalScored}/${sub.totalMax}`}
                             </td>
-                            <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pct}%</td>
+                            <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>{pct === null ? '' : `${pct}%`}</td>
                             <td style={{ textAlign: 'center' }}>
                               <span className={`jit-badge ${statusBadgeClass(sub.gradeStatus)}`}>
                                 {sub.gradeStatus}
@@ -299,15 +299,15 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
                           {sub.subjectCode} — {sub.subjectName}
                         </div>
                         <div className="jit-muted" style={{ fontSize: 11 }}>
-                          Credits: {sub.credits} • Overall: {pct}%
+                          {[sub.credits !== null ? `Credits: ${sub.credits}` : '', pct !== null ? `Overall: ${pct}%` : ''].filter(Boolean).join(' • ')}
                         </div>
                       </div>
                       <span className={`jit-badge ${statusBadgeClass(sub.gradeStatus)}`}>
-                        {sub.totalScored} / {sub.totalMax}
+                        {sub.totalMax === null ? sub.totalScored : `${sub.totalScored} / ${sub.totalMax}`}
                       </span>
                     </div>
 
-                    <div className="jit-progress" style={{ marginTop: 8 }}>
+                    {pct !== null && <div className="jit-progress" style={{ marginTop: 8 }}>
                       <div
                         className="jit-progress-fill"
                         style={{
@@ -315,7 +315,7 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
                           background: sub.gradeStatus === 'REAPPEAR' ? '#dc2626' : '#0f766e',
                         }}
                       />
-                    </div>
+                    </div>}
 
                     <div className="jit-table-wrap" style={{ marginTop: 8 }}>
                       <table className="jit-table jit-table-compact">
@@ -330,17 +330,17 @@ export const MarksTab: React.FC<MarksTabProps> = ({ api }) => {
                         <tbody>
                           {sortedParts.map((part) => {
                             const partPct =
-                              part.maxMarks > 0
+                              part.maxMarks !== null && part.maxMarks > 0
                                 ? Math.round((part.scoredMarks / part.maxMarks) * 1000) / 10
-                                : 0;
+                                : null;
                             return (
                               <tr key={part.label}>
                                 <td>{part.label}</td>
                                 <td style={{ textAlign: 'right', fontWeight: 600 }}>
                                   {part.scoredMarks}
                                 </td>
-                                <td style={{ textAlign: 'right' }}>{part.maxMarks}</td>
-                                <td style={{ textAlign: 'right' }}>{partPct}%</td>
+                                <td style={{ textAlign: 'right' }}>{part.maxMarks ?? ''}</td>
+                                <td style={{ textAlign: 'right' }}>{partPct === null ? '' : `${partPct}%`}</td>
                               </tr>
                             );
                           })}

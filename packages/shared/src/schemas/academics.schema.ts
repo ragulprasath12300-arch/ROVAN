@@ -6,17 +6,17 @@ import { CircularSchema } from './circular.schema';
 export const SubjectAssessmentSchema = z.object({
   subjectCode: z.string(),
   subjectName: z.string(),
-  credits: z.number().positive(),
+  credits: z.number().positive().nullable(),
   assessments: z.array(
     z.object({
       label: z.string(),
       scoredMarks: z.number().nonnegative(),
-      maxMarks: z.number().positive(),
+      maxMarks: z.number().positive().nullable(),
     })
   ),
   totalScored: z.number().nonnegative(),
-  totalMax: z.number().positive(),
-  gradeStatus: z.enum(['PASS', 'REAPPEAR', 'PENDING']),
+  totalMax: z.number().positive().nullable(),
+  gradeStatus: z.enum(['PASS', 'REAPPEAR', 'PENDING']).nullable(),
 });
 
 export type SubjectAssessment = z.infer<typeof SubjectAssessmentSchema>;

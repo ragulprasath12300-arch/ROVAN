@@ -13,6 +13,7 @@ import {
   GeoCheckInRecord,
   HelpDeskTicket,
   LeaveRequest,
+  PortalAllValuesResponse,
   StudentProfile,
   TicketComment,
   User,
@@ -165,6 +166,11 @@ export const mobileApi = {
 
   async getStudentProfile(): Promise<StudentProfile> {
     const { data } = await apiClient.get<ApiResponse<StudentProfile>>('/bridge/profile');
+    return unwrap(data);
+  },
+
+  async getAllValues(): Promise<PortalAllValuesResponse> {
+    const { data } = await apiClient.get<ApiResponse<PortalAllValuesResponse>>('/bridge/all-values');
     return unwrap(data);
   },
 };

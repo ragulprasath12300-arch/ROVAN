@@ -263,11 +263,11 @@ export function createMemoryRepositories(initial: MemorySeedInput = {}): Reposit
       return store.circulars
         .filter((c) => {
           if (!department || department === 'ALL') return true;
-          return c.department === department || c.department === 'ALL';
+          return c.department === department || c.department === 'ALL' || c.department === null;
         })
         .sort((a, b) => {
-          if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
-          return b.publishedAt.localeCompare(a.publishedAt);
+          if (a.isPinned !== b.isPinned) return a.isPinned === true ? -1 : 1;
+          return (b.publishedAt ?? '').localeCompare(a.publishedAt ?? '');
         });
     },
     async create(author: User, input: CreateCircularInput) {

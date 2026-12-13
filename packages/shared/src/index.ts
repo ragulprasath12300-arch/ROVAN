@@ -6,5 +6,6 @@ export * from './schemas/attendance.schema';
 export * from './schemas/helpdesk.schema';
 export * from './schemas/circular.schema';
 export * from './schemas/academics.schema';
+export * from './types/portal';
 export * from './utils/geo';
 export * from './utils/attendance';

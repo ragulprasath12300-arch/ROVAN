@@ -397,14 +397,14 @@ export const AllValuesTab: React.FC<AllValuesTabProps> = ({ api, onRequireRelogi
             <div className="jit-muted">null</div>
           ) : (
             orderedCirculars
-              .filter((c) => matches(c.issuedBy, `${c.publishedAt} ${c.content}`))
+              .filter((c) => matches(c.issuedBy ?? '', `${c.publishedAt ?? ''} ${c.content}`))
               .map((c) => (
                 <div
                   key={c.id}
                   style={{ borderBottom: '1px solid #f1f5f9', padding: '6px 0' }}
                 >
                   <div style={{ fontWeight: 700 }}>
-                    {c.issuedBy} ({c.publishedAt})
+                    {[c.issuedBy, c.publishedAt].filter(Boolean).join(' · ')}
                   </div>
                   <div style={{ color: '#334155', marginTop: 2 }}>{c.content}</div>
                 </div>
